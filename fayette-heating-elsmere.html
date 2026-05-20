@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Fayette Heating & Air – Expert HVAC, Plumbing & Electrical Services in Elsmere, KY. Available 24/7. Call (859) 203-5199."/>
+  <title>Fayette Heating & Air | HVAC, Plumbing & Electrical – Elsmere, KY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #080c12;
+      --dark:    #0d1220;
+      --card:    #111827;
+      --navy:    #0f2a5e;
+      --blue:    #1a4aad;
+      --bright:  #2563eb;
+      --glow:    #3b82f6;
+      --white:   #f0f4ff;
+      --muted:   #6b7a99;
+      --border:  rgba(255,255,255,0.07);
+      --line:    rgba(59,130,246,0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ─── CUSTOM CURSOR ─── */
+    .cursor {
+      width: 12px; height: 12px;
+      background: var(--glow);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+      mix-blend-mode: screen;
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1.5px solid rgba(59,130,246,0.5);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%,-50%);
+      transition: transform 0.18s ease, width 0.25s, height 0.25s;
+    }
+    body:has(a:hover) .cursor { width: 20px; height: 20px; background: white; }
+    body:has(a:hover) .cursor-ring { width: 56px; height: 56px; border-color: rgba(59,130,246,0.8); }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.4;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6%;
+      height: 72px;
+      background: rgba(8,12,18,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.5px;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--glow); }
+    .nav-links { display: flex; align-items: center; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--bright);
+      color: var(--white) !important;
+      padding: 9px 22px;
+      border-radius: 6px;
+      font-weight: 600 !important;
+      font-size: 0.85rem !important;
+      transition: background 0.2s, box-shadow 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--glow) !important; box-shadow: 0 0 20px rgba(59,130,246,0.5); }
+    @media (max-width: 760px) { .nav-links { display: none; } }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 120px 6% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* animated grid lines */
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(59,130,246,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridDrift 20s linear infinite;
+    }
+    @keyframes gridDrift {
+      from { transform: translateY(0); }
+      to   { transform: translateY(60px); }
+    }
+
+    /* glowing orbs */
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(90px); pointer-events: none;
+    }
+    .orb-1 { width: 600px; height: 600px; background: rgba(26,74,173,0.25); top: -150px; right: -100px; animation: float1 12s ease-in-out infinite; }
+    .orb-2 { width: 400px; height: 400px; background: rgba(59,130,246,0.12); bottom: 0; left: -100px; animation: float2 15s ease-in-out infinite; }
+    @keyframes float1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-40px,40px)} }
+    @keyframes float2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(30px,-30px)} }
+
+    .hero-content { position: relative; z-index: 2; max-width: 780px; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid var(--line);
+      background: rgba(59,130,246,0.08);
+      color: var(--glow);
+      padding: 7px 18px;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.7s ease both;
+    }
+    .badge-dot { width: 7px; height: 7px; background: var(--glow); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.8)} }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3rem, 7.5vw, 6.5rem);
+      line-height: 0.95;
+      letter-spacing: -3px;
+      color: var(--white);
+      margin-bottom: 1.8rem;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    .hero h1 .blue { color: var(--glow); }
+    .hero h1 .outline {
+      -webkit-text-stroke: 2px rgba(255,255,255,0.25);
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 520px;
+      margin-bottom: 3rem;
+      font-weight: 300;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--bright);
+      color: var(--white);
+      padding: 15px 36px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.25s;
+      box-shadow: 0 0 30px rgba(37,99,235,0.35);
+      letter-spacing: 0.3px;
+    }
+    .btn-primary:hover { background: var(--glow); transform: translateY(-2px); box-shadow: 0 0 50px rgba(59,130,246,0.55); }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 15px 36px;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.25s;
+      background: rgba(255,255,255,0.03);
+    }
+    .btn-ghost:hover { border-color: rgba(59,130,246,0.5); background: rgba(59,130,246,0.07); }
+
+    .hero-stats {
+      display: flex; gap: 3rem; flex-wrap: wrap;
+      margin-top: 4rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--border);
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+    .hero-stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -1px;
+    }
+    .hero-stat-num span { color: var(--glow); }
+    .hero-stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 2px; font-weight: 400; }
+
+    /* ─── TICKER ─── */
+    .ticker-wrap {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      overflow: hidden;
+      background: rgba(15,42,94,0.2);
+      position: relative; z-index: 2;
+    }
+    .ticker {
+      display: flex; gap: 4rem;
+      animation: ticker 25s linear infinite;
+      white-space: nowrap;
+      width: max-content;
+    }
+    .ticker-item {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .ticker-item::after { content: '·'; color: var(--bright); font-size: 1.2rem; }
+    @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 110px 6%; position: relative; }
+    .label-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--glow);
+      border: 1px solid var(--line);
+      background: rgba(59,130,246,0.07);
+      padding: 5px 14px;
+      border-radius: 4px;
+      margin-bottom: 1.2rem;
+    }
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      letter-spacing: -2px;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 1.2rem;
+    }
+    .section-lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 540px;
+      font-weight: 300;
+      margin-bottom: 3.5rem;
+    }
+
+    /* ─── SERVICES ─── */
+    #services { background: var(--dark); }
+    #services::before {
+      content: '';
+      position: absolute; top: 0; left: 6%; right: 6%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line), transparent);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5px;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .service-card {
+      background: var(--card);
+      padding: 2.2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(37,99,235,0.08), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .service-card:hover { background: #141d2e; }
+    .service-card:hover::before { opacity: 1; }
+    .service-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--bright), var(--glow));
+      transform: scaleX(0);
+      transition: transform 0.35s;
+      transform-origin: left;
+    }
+    .service-card:hover::after { transform: scaleX(1); }
+
+    .service-icon-wrap {
+      width: 52px; height: 52px;
+      background: rgba(37,99,235,0.12);
+      border: 1px solid rgba(37,99,235,0.2);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.4rem;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .service-card:hover .service-icon-wrap { background: rgba(37,99,235,0.22); border-color: var(--bright); }
+    .service-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--white);
+      margin-bottom: 0.7rem;
+      letter-spacing: -0.3px;
+    }
+    .service-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; font-weight: 300; }
+    .service-card ul { list-style: none; margin-top: 1rem; display: flex; flex-direction: column; gap: 0.45rem; }
+    .service-card ul li {
+      font-size: 0.82rem; color: var(--muted); font-weight: 300;
+      display: flex; gap: 0.6rem; align-items: center;
+    }
+    .service-card ul li::before { content: '→'; color: var(--bright); font-size: 0.75rem; flex-shrink: 0; }
+
+    /* ─── WHY US ─── */
+    #why {
+      background: var(--black);
+    }
+    .why-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    @media (max-width: 860px) { .why-layout { grid-template-columns: 1fr; gap: 3rem; } }
+
+    .why-visual {
+      position: relative;
+    }
+    .why-card-main {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .why-card-main::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--bright), var(--glow));
+    }
+    .why-card-main h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.4rem;
+      color: var(--white); margin-bottom: 1.8rem;
+      letter-spacing: -0.5px;
+    }
+    .why-check-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+    .why-check-list li {
+      display: flex; gap: 1rem; align-items: flex-start;
+      font-size: 0.9rem; color: #a0aec5; line-height: 1.55;
+    }
+    .check-icon {
+      width: 22px; height: 22px; flex-shrink: 0;
+      background: rgba(37,99,235,0.15);
+      border: 1px solid rgba(37,99,235,0.3);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem;
+      color: var(--glow);
+      margin-top: 1px;
+    }
+
+    .why-card-float {
+      position: absolute;
+      bottom: -20px; right: -20px;
+      background: var(--bright);
+      border-radius: 16px;
+      padding: 1.4rem 1.8rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(37,99,235,0.4);
+    }
+    .float-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem; font-weight: 800;
+      color: white; letter-spacing: -1px;
+    }
+    .float-label { font-size: 0.72rem; color: rgba(255,255,255,0.8); font-weight: 500; margin-top: 2px; }
+
+    .reasons { display: flex; flex-direction: column; gap: 2rem; }
+    .reason-row {
+      display: flex; gap: 1.4rem; align-items: flex-start;
+      padding: 1.6rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .reason-row:hover { border-color: rgba(37,99,235,0.4); background: #141d2e; }
+    .reason-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem; font-weight: 800;
+      color: rgba(37,99,235,0.25);
+      line-height: 1; flex-shrink: 0;
+      width: 48px;
+    }
+    .reason-row h4 { font-weight: 600; color: var(--white); margin-bottom: 0.4rem; font-size: 0.95rem; }
+    .reason-row p { font-size: 0.86rem; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+    /* ─── SERVICE AREAS ─── */
+    #areas { background: var(--dark); }
+    .areas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .area-chip {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      background: var(--card);
+      text-align: center;
+      font-weight: 400;
+      transition: all 0.25s;
+    }
+    .area-chip:hover { border-color: var(--bright); color: var(--white); background: rgba(37,99,235,0.08); }
+    .area-chip.featured { border-color: var(--bright); color: var(--glow); background: rgba(37,99,235,0.1); }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--black); }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .contact-layout { grid-template-columns: 1fr; } }
+
+    .contact-info-block { display: flex; flex-direction: column; gap: 1.2rem; }
+    .info-card {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      padding: 1.4rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
+      transition: border-color 0.3s;
+    }
+    .info-card:hover { border-color: rgba(37,99,235,0.35); }
+    .info-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: rgba(37,99,235,0.12);
+      border: 1px solid rgba(37,99,235,0.2);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .info-card h4 { font-size: 0.78rem; font-weight: 600; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.3rem; }
+    .info-card p { font-size: 0.92rem; color: var(--white); font-weight: 400; line-height: 1.55; }
+    .info-card a { color: var(--glow); text-decoration: none; }
+
+    /* ─── FORM ─── */
+    .contact-form-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.8rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-form-wrap::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--navy), var(--bright), var(--glow));
+    }
+    .form-heading {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.5rem;
+      color: var(--white); letter-spacing: -0.5px;
+      margin-bottom: 0.3rem;
+    }
+    .form-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 2rem; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 500px) { .form-row-2 { grid-template-columns: 1fr; } }
+    .fgroup { display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 1.1rem; }
+    .fgroup label { font-size: 0.78rem; font-weight: 600; color: #7a8aaa; letter-spacing: 0.5px; text-transform: uppercase; }
+    .fgroup input, .fgroup textarea, .fgroup select {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 9px;
+      padding: 12px 16px;
+      font-size: 0.93rem;
+      font-family: 'Outfit', sans-serif;
+      color: var(--white);
+      outline: none;
+      transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+    }
+    .fgroup input::placeholder, .fgroup textarea::placeholder { color: rgba(107,122,153,0.6); }
+    .fgroup select option { background: var(--card); color: var(--white); }
+    .fgroup input:focus, .fgroup textarea:focus, .fgroup select:focus {
+      border-color: var(--bright);
+      background: rgba(37,99,235,0.06);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+    }
+    .fgroup textarea { min-height: 120px; resize: vertical; }
+    .form-submit {
+      width: 100%;
+      background: var(--bright);
+      color: white;
+      border: none;
+      border-radius: 9px;
+      padding: 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: 'Outfit', sans-serif;
+      cursor: pointer;
+      letter-spacing: 0.4px;
+      transition: background 0.25s, box-shadow 0.25s, transform 0.2s;
+      box-shadow: 0 0 25px rgba(37,99,235,0.3);
+    }
+    .form-submit:hover { background: var(--glow); box-shadow: 0 0 40px rgba(59,130,246,0.5); transform: translateY(-1px); }
+    .form-note { text-align: center; font-size: 0.75rem; color: var(--muted); margin-top: 0.8rem; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      padding: 4rem 6% 2rem;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    @media (max-width: 860px) { .footer-top { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 540px) { .footer-top { grid-template-columns: 1fr; } }
+    .footer-brand-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.15rem;
+      color: var(--white); margin-bottom: 0.8rem;
+    }
+    .footer-brand-name span { color: var(--glow); }
+    .footer-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; font-weight: 300; max-width: 260px; }
+    .footer-col h5 {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: #4a5568;
+      margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-col ul li a { font-size: 0.86rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--glow); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 1.8rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p { font-size: 0.78rem; color: var(--muted); }
+    .footer-bottom .licenses { font-size: 0.72rem; color: #3a4560; }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── EMERGENCY BAR ─── */
+    .emergency-bar {
+      background: linear-gradient(90deg, var(--navy), var(--bright), var(--navy));
+      background-size: 200% 100%;
+      animation: shimmer 4s linear infinite;
+      padding: 10px 6%;
+      display: flex; align-items: center; justify-content: center; gap: 1.5rem;
+      font-size: 0.83rem; font-weight: 600; color: white;
+      position: fixed; top: 72px; left: 0; right: 0; z-index: 190;
+    }
+    @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+    .emergency-bar a { color: white; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.4); }
+    @media (max-width: 600px) { .emergency-bar { font-size: 0.75rem; } }
+
+    body { padding-top: 115px; }
+
+    /* ─── SECTION DIVIDER ─── */
+    .divider {
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--line) 30%, var(--line) 70%, transparent 100%);
+      margin: 0 auto;
+    }
+
+    /* ─── LICENSES STRIP ─── */
+    .license-strip {
+      background: rgba(15,42,94,0.2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem 2rem;
+      display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+    .license-strip span { font-size: 0.75rem; color: var(--muted); }
+    .license-strip .lic-label { font-size: 0.7rem; color: #4a5568; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- EMERGENCY BAR -->
+  <div class="emergency-bar">
+    <span>⚡ 24/7 Emergency Service Available</span>
+    <span>·</span>
+    <a href="tel:8592035199">(859) 203-5199 — Elsmere, KY</a>
+    <span>·</span>
+    <span>Same-Day Appointments Available</span>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Fayette <span>H&A</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">About</a></li>
+      <li><a href="#areas">Service Areas</a></li>
+      <li><a href="#contact" class="nav-cta">Schedule Service</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="badge-dot"></div>
+        Elsmere, KY — 601 Buckner St Suite B
+      </div>
+      <h1>
+        HVAC.<br>
+        <span class="blue">Plumbing.</span><br>
+        <span class="outline">Electrical.</span>
+      </h1>
+      <p class="hero-sub">
+        Fayette Heating &amp; Air and H2O Maestro Plumbing delivers expert home services to Northern Kentucky. Trusted for decades, backed by 24/7 emergency support, and powered by licensed professionals who get it right the first time.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Schedule Service →</a>
+        <a href="tel:8592035199" class="btn-ghost">📞 (859) 203-5199</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">50<span>+</span></div>
+          <div class="hero-stat-label">Years of Experience</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">24<span>/7</span></div>
+          <div class="hero-stat-label">Emergency Response</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">3</div>
+          <div class="hero-stat-label">Kentucky Locations</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">100<span>%</span></div>
+          <div class="hero-stat-label">Licensed &amp; Insured</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <div class="ticker-item">HVAC Installation &amp; Repair</div>
+      <div class="ticker-item">Emergency Plumbing 24/7</div>
+      <div class="ticker-item">Electrical Panel Upgrades</div>
+      <div class="ticker-item">Air Quality Solutions</div>
+      <div class="ticker-item">Water Heater Services</div>
+      <div class="ticker-item">Duct Cleaning</div>
+      <div class="ticker-item">Generator Installation</div>
+      <div class="ticker-item">Drain &amp; Sewer</div>
+      <div class="ticker-item">Smart Thermostats</div>
+      <div class="ticker-item">Crawl Space Encapsulation</div>
+      <!-- duplicate for seamless loop -->
+      <div class="ticker-item">HVAC Installation &amp; Repair</div>
+      <div class="ticker-item">Emergency Plumbing 24/7</div>
+      <div class="ticker-item">Electrical Panel Upgrades</div>
+      <div class="ticker-item">Air Quality Solutions</div>
+      <div class="ticker-item">Water Heater Services</div>
+      <div class="ticker-item">Duct Cleaning</div>
+      <div class="ticker-item">Generator Installation</div>
+      <div class="ticker-item">Drain &amp; Sewer</div>
+      <div class="ticker-item">Smart Thermostats</div>
+      <div class="ticker-item">Crawl Space Encapsulation</div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="label-tag reveal">Our Services</div>
+    <h2 class="reveal">Everything Your Home Needs,<br>Under One Roof</h2>
+    <p class="section-lead reveal">From emergency furnace repairs in January to AC maintenance before a summer heatwave — we handle it all with speed, precision, and honesty.</p>
+
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-icon-wrap">🌡️</div>
+        <h3>Heating</h3>
+        <p>Keep your home warm all winter with expert heating services from our licensed HVAC technicians.</p>
+        <ul>
+          <li>Furnace repair &amp; replacement</li>
+          <li>Heat pump services</li>
+          <li>Heating installation &amp; tune-ups</li>
+          <li>Geothermal systems</li>
+          <li>Zone control systems</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap">❄️</div>
+        <h3>Air Conditioning</h3>
+        <p>Stay cool and comfortable through Kentucky's humid summers with our complete AC services.</p>
+        <ul>
+          <li>AC repair &amp; replacement</li>
+          <li>Central AC maintenance</li>
+          <li>Ductless mini-split systems</li>
+          <li>Emergency AC service</li>
+          <li>Smart thermostats</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap">🌬️</div>
+        <h3>Air Purification</h3>
+        <p>Improve indoor air quality and reduce allergens throughout your Elsmere home year-round.</p>
+        <ul>
+          <li>Whole-home air purifiers</li>
+          <li>Humidifiers &amp; dehumidifiers</li>
+          <li>Professional duct cleaning</li>
+          <li>Air filtration systems</li>
+          <li>Radon services</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap">🔧</div>
+        <h3>Plumbing</h3>
+        <p>Complete plumbing solutions from clogged drains to full water line replacements — same day available.</p>
+        <ul>
+          <li>24/7 emergency plumbing</li>
+          <li>Drain cleaning &amp; sewer repair</li>
+          <li>Water heater installation</li>
+          <li>Leak detection &amp; pipe repair</li>
+          <li>Water softeners &amp; filtration</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap">⚡</div>
+        <h3>Electrical</h3>
+        <p>Safe, code-compliant electrical work to protect your home and power modern energy needs.</p>
+        <ul>
+          <li>Panel upgrades &amp; repairs</li>
+          <li>Generator installation</li>
+          <li>Whole-home surge protection</li>
+          <li>EV charging stations</li>
+          <li>Wiring &amp; rewiring</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon-wrap">🏗️</div>
+        <h3>Commercial Services</h3>
+        <p>Trusted by Northern Kentucky businesses for HVAC, plumbing, and electrical commercial solutions.</p>
+        <ul>
+          <li>Commercial HVAC repair &amp; replacement</li>
+          <li>Commercial plumbing</li>
+          <li>Rooftop unit services</li>
+          <li>Backflow testing &amp; installation</li>
+          <li>Commercial water heaters &amp; boilers</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="license-strip reveal">
+      <span class="lic-label">Licenses</span>
+      <span>HM06158</span>
+      <span>·</span>
+      <span>HJ12900</span>
+      <span>·</span>
+      <span>CE66312</span>
+      <span>·</span>
+      <span>M6397</span>
+      <span>·</span>
+      <span>J12235</span>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- WHY US -->
+  <section id="why">
+    <div class="why-layout">
+      <div class="why-visual reveal">
+        <div class="why-card-main">
+          <h3>Why Elsmere Homeowners Choose Us</h3>
+          <ul class="why-check-list">
+            <li><div class="check-icon">✓</div> 24/7 emergency service for HVAC, plumbing, and electrical</li>
+            <li><div class="check-icon">✓</div> Licensed, insured, and background-checked technicians</li>
+            <li><div class="check-icon">✓</div> Serving Elsmere, Florence, Covington, Union &amp; surrounding areas</li>
+            <li><div class="check-icon">✓</div> Spanish-speaking CSRs available for scheduling &amp; support</li>
+            <li><div class="check-icon">✓</div> Proudly community-focused and locally operated</li>
+            <li><div class="check-icon">✓</div> Decades of deep regional experience in Northern Kentucky</li>
+            <li><div class="check-icon">✓</div> Clean, courteous service with honest recommendations</li>
+            <li><div class="check-icon">✓</div> Biannual maintenance plans to prevent costly breakdowns</li>
+          </ul>
+        </div>
+        <div class="why-card-float">
+          <div class="float-num">50+</div>
+          <div class="float-label">Years Serving<br>Kentucky</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="label-tag">Why Choose Us</div>
+        <h2>Expert Technicians<br>You Can Count On</h2>
+        <p class="section-lead">Every technician we send into your home is drug-free tested, background-checked, and fully licensed. We don't cut corners, and we don't upsell services you don't need.</p>
+        <div class="reasons">
+          <div class="reason-row">
+            <div class="reason-num">01</div>
+            <div>
+              <h4>Same-Day Service Available</h4>
+              <p>Call us in the morning and we'll often have a technician at your door the same day for non-emergency work across Elsmere and Northern Kentucky.</p>
+            </div>
+          </div>
+          <div class="reason-row">
+            <div class="reason-num">02</div>
+            <div>
+              <h4>Transparent, Honest Pricing</h4>
+              <p>We provide clear written estimates before any work begins. No hidden fees, no surprise invoices. What we quote is what you pay.</p>
+            </div>
+          </div>
+          <div class="reason-row">
+            <div class="reason-num">03</div>
+            <div>
+              <h4>Award-Winning Service</h4>
+              <p>Recognized across Kentucky for reliability and professional integrity. Our promise: award-winning service, every time, for every customer.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SERVICE AREAS -->
+  <section id="areas">
+    <div class="label-tag reveal">Where We Serve</div>
+    <h2 class="reveal">Serving All of Northern<br>&amp; Central Kentucky</h2>
+    <p class="section-lead reveal">From neighborhoods near Flagship Park in Elsmere to homes along I-275 — our team responds quickly across the entire region.</p>
+    <div class="areas-grid reveal">
+      <div class="area-chip featured">Elsmere</div>
+      <div class="area-chip featured">Florence</div>
+      <div class="area-chip featured">Covington</div>
+      <div class="area-chip featured">Independence</div>
+      <div class="area-chip featured">Union</div>
+      <div class="area-chip">Fort Mitchell</div>
+      <div class="area-chip">Newport</div>
+      <div class="area-chip">Burlington</div>
+      <div class="area-chip">Richwood</div>
+      <div class="area-chip">Erlanger</div>
+      <div class="area-chip">Lexington</div>
+      <div class="area-chip">Winchester</div>
+      <div class="area-chip">Versailles</div>
+      <div class="area-chip">Richmond</div>
+      <div class="area-chip">Georgetown</div>
+      <div class="area-chip">Nicholasville</div>
+      <div class="area-chip">Frankfort</div>
+      <div class="area-chip">Bardstown</div>
+      <div class="area-chip">Harrodsburg</div>
+      <div class="area-chip">Lancaster</div>
+      <div class="area-chip">Paris</div>
+      <div class="area-chip">Lawrenceburg</div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-layout">
+      <div>
+        <div class="label-tag reveal">Contact Us</div>
+        <h2 class="reveal">Schedule Service<br>in Elsmere Today</h2>
+        <p class="section-lead reveal">Same-day appointments and 24/7 emergency support. We respond quickly with results that last.</p>
+        <div class="contact-info-block reveal">
+          <div class="info-card">
+            <div class="info-icon">📍</div>
+            <div>
+              <h4>Elsmere Location</h4>
+              <p>601 Buckner St Suite B<br>Elsmere, KY 41018</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">📞</div>
+            <div>
+              <h4>Phone</h4>
+              <p><a href="tel:8592035199">(859) 203-5199</a> — Elsmere<br><a href="tel:8592034602">(859) 203-4602</a> — Main Line</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">🕐</div>
+            <div>
+              <h4>Hours of Operation</h4>
+              <p>Mon–Fri: 7:00 AM – 7:00 PM<br>Saturday: 7:00 AM – 5:00 PM<br>Sunday: On Call · Emergency: 24/7</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">🌐</div>
+            <div>
+              <h4>Also Serving</h4>
+              <p>Lexington · Bowling Green<br>and all of Central &amp; Northern Kentucky</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!--
+        CONTACT FORM — FORMSPREE
+        ============================
+        SETUP INSTRUCTIONS:
+        1. Go to formspree.io → Sign Up
+        2. Create New Form → Enter CLIENT's email address
+        3. Copy the endpoint URL (looks like https://formspree.io/f/xyzabc123)
+        4. Replace "YOUR_FORMSPREE_ENDPOINT" below with that URL
+        5. Done — all submissions go directly to the client's inbox
+      -->
+      <div class="contact-form-wrap reveal">
+        <div class="form-heading">Request a Service Call</div>
+        <div class="form-sub">We'll get back to you within 2 hours during business hours</div>
+        <form action="YOUR_FORMSPREE_ENDPOINT" method="POST">
+          <div class="form-row-2">
+            <div class="fgroup">
+              <label>First Name</label>
+              <input type="text" name="first_name" placeholder="John" required/>
+            </div>
+            <div class="fgroup">
+              <label>Last Name</label>
+              <input type="text" name="last_name" placeholder="Smith" required/>
+            </div>
+          </div>
+          <div class="fgroup">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="john@email.com" required/>
+          </div>
+          <div class="fgroup">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="(859) 000-0000"/>
+          </div>
+          <div class="fgroup">
+            <label>City / Area</label>
+            <input type="text" name="city" placeholder="Elsmere, KY"/>
+          </div>
+          <div class="fgroup">
+            <label>Service Needed</label>
+            <select name="service">
+              <option value="">Select a service...</option>
+              <optgroup label="HVAC">
+                <option>Heating Repair / Replacement</option>
+                <option>Air Conditioning Repair / Replacement</option>
+                <option>HVAC Tune-Up / Maintenance</option>
+                <option>Heat Pump Services</option>
+                <option>Ductless Mini-Split</option>
+                <option>Emergency HVAC</option>
+              </optgroup>
+              <optgroup label="Plumbing">
+                <option>Emergency Plumbing</option>
+                <option>Drain Cleaning</option>
+                <option>Water Heater</option>
+                <option>Leak Detection</option>
+                <option>Sewer Line</option>
+                <option>Water Softener / Filtration</option>
+              </optgroup>
+              <optgroup label="Electrical">
+                <option>Electrical Panel Upgrade</option>
+                <option>Generator Installation</option>
+                <option>Surge Protection</option>
+                <option>Wiring / Rewiring</option>
+                <option>EV Charging Station</option>
+              </optgroup>
+              <optgroup label="Other">
+                <option>Air Purification / Duct Cleaning</option>
+                <option>Crawl Space Encapsulation</option>
+                <option>Commercial Services</option>
+                <option>Other</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="fgroup">
+            <label>Describe the Issue</label>
+            <textarea name="message" placeholder="Tell us what's going on so we can send the right technician..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Request →</button>
+          <div class="form-note">🔒 Your information is never shared with third parties.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">Fayette Heating <span>&amp; Air</span></div>
+        <p class="footer-desc">Kentucky's trusted residential and commercial HVAC, plumbing, and electrical contractor. Serving Northern and Central Kentucky for over 50 years.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#">Heating</a></li>
+          <li><a href="#">Air Conditioning</a></li>
+          <li><a href="#">Plumbing</a></li>
+          <li><a href="#">Electrical</a></li>
+          <li><a href="#">Air Purification</a></li>
+          <li><a href="#">Drain &amp; Sewer</a></li>
+          <li><a href="#">Commercial</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Reviews</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Financing</a></li>
+          <li><a href="#">Coupons</a></li>
+          <li><a href="#">Comfy Club</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Locations</h5>
+        <ul>
+          <li><a href="#">Elsmere, KY</a></li>
+          <li><a href="#">Lexington, KY</a></li>
+          <li><a href="#">Bowling Green, KY</a></li>
+        </ul>
+        <h5 style="margin-top:1.5rem;">Contact</h5>
+        <ul>
+          <li><a href="tel:8592035199">(859) 203-5199</a></li>
+          <li><a href="#">Schedule Online</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Fayette Heating &amp; Air · All Rights Reserved</p>
+      <p class="licenses">Licenses: HM06158 · HJ12900 · CE66312 · M6397 · J12235</p>
+      <p><a href="#" style="color:var(--muted);text-decoration:none;">Privacy Policy</a> · <a href="#" style="color:var(--muted);text-decoration:none;">Terms</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // ─── CURSOR ───
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    function animCursor() {
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animCursor);
+    }
+    animCursor();
+
+    // ─── SCROLL REVEAL ───
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // ─── COUNTER ANIMATION ───
+    function animateCounter(el, target, suffix='') {
+      let start = 0;
+      const duration = 2000;
+      const step = (timestamp) => {
+        if (!start) start = timestamp;
+        const progress = Math.min((timestamp - start) / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(ease * target) + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    // trigger counters when hero is in view
+    const statNums = document.querySelectorAll('.hero-stat-num');
+    let counted = false;
+    const heroObs = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting && !counted) {
+        counted = true;
+        // counters handled by CSS; just add visible class
+      }
+    });
+    if (statNums[0]) heroObs.observe(statNums[0]);
+
+    // ─── NAV SCROLL ───
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 40) {
+        nav.style.background = 'rgba(8,12,18,0.98)';
+      } else {
+        nav.style.background = 'rgba(8,12,18,0.85)';
+      }
+    });
+  </script>
+</body>
+</html>
